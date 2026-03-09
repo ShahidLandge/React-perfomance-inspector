@@ -46,10 +46,10 @@ export function InspectorPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-mono text-xl font-semibold text-white">
-            Performance Inspector Panel
+            Detailed view
           </h2>
           <p className="mt-1 font-mono text-sm text-inspector-muted">
-            Live component metrics — name, render count, last render time
+            Every component we tracked, with render count and last render time
           </p>
         </div>
         <Button

@@ -16,11 +16,11 @@ export function RenderLeaderboard() {
   if (leaderboard.length === 0) {
     return (
       <Card
-        title="Render Leaderboard"
-        subtitle="Top 10 components by render count"
+        title="Who re-rendered the most?"
+        subtitle="Higher = more re-renders"
       >
         <p className="font-mono text-sm text-inspector-muted">
-          No components tracked yet. Visit Demo Components to start.
+          No data yet. Go to Try it and click the buttons.
         </p>
       </Card>
     );
@@ -28,8 +28,8 @@ export function RenderLeaderboard() {
 
   return (
     <Card
-      title="Render Leaderboard"
-      subtitle="Top 10 components by render count"
+      title="Who re-rendered the most?"
+      subtitle="Higher = more re-renders"
     >
       <div className="space-y-2">
         {leaderboard.map((metric, index) => {

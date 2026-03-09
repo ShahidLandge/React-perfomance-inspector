@@ -57,13 +57,13 @@ export function LargeList() {
 
   return (
     <Card
-      title="LargeList (Virtualized)"
-      subtitle={`${ROW_COUNT.toLocaleString()} rows with react-virtualized`}
+      title="10,000 rows"
+      subtitle="Scroll — we only render what you see"
       className="border-inspector-accent/30"
     >
       <div className="space-y-4">
         <p className="font-mono text-sm text-inspector-muted">
-          Only visible rows are rendered. Scroll to see performance.
+          A list of 10,000 items. Scroll to see it stays fast.
         </p>
         <div className="h-80 rounded border border-inspector-border">
           <AutoSizer>
@@ -80,7 +80,7 @@ export function LargeList() {
           </AutoSizer>
         </div>
         <p className="font-mono text-xs text-inspector-accent">
-          ✓ react-virtualized — only ~15 DOM nodes instead of 10,000
+          ✓ Efficient — only renders visible rows
         </p>
       </div>
     </Card>

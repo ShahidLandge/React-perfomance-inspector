@@ -14,22 +14,28 @@ import {
   selectTotalRenderCount,
 } from "@/features/performance/store/selectors";
 import { Button, Card } from "@/shared/components/ui";
+import { WelcomeBanner } from "@/shared/components/ui";
 
 export function DashboardPage() {
   const dispatch = useAppDispatch();
   const metrics = useAppSelector(selectMetricsAsArray);
   const totalRenders = useAppSelector(selectTotalRenderCount);
+  const hasData = totalRenders > 0;
 
   return (
     <div className="space-y-6">
+      {!hasData && (
+        <WelcomeBanner />
+      )}
+
       {/* Stats overview */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-mono text-xl font-semibold text-white">
-            Performance Dashboard
+            {hasData ? "Results" : "Your results will appear here"}
           </h2>
           <p className="mt-1 font-mono text-sm text-inspector-muted">
-            Monitor component renders in real-time
+            {hasData ? "How many times each component re-rendered" : "Go to Try it → click the buttons → come back"}
           </p>
         </div>
         <div className="flex items-center gap-4">
@@ -62,12 +68,12 @@ export function DashboardPage() {
       {/* Warnings */}
       <ExcessiveRenderWarnings />
 
-      {/* Charts and grid */}
+      {/* Charts and grid - chart takes more space */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 min-h-[420px]">
           <Card
-            title="Render Frequency"
-            subtitle="Component render counts over time"
+            title="Re-renders per component"
+            subtitle="Each bar = one component. Taller bar = more re-renders."
           >
             <RenderCountChart />
           </Card>
@@ -77,19 +83,19 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Tips panel */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <PerformanceTipsPanel />
-        <Card title="Quick Start" subtitle="How to use this tool">
-          <ol className="list-decimal space-y-2 pl-4 font-mono text-sm text-inspector-muted">
-            <li>Navigate to Demo Components</li>
-            <li>Interact with Slow vs Optimized components</li>
-            <li>Compare render counts in the dashboard</li>
-            <li>Try the virtualized list (10,000 rows)</li>
-            <li>Check the Inspector Panel for live metrics</li>
-          </ol>
-        </Card>
-      </div>
+      {hasData && (
+        <div className="grid gap-6 lg:grid-cols-2">
+          <PerformanceTipsPanel />
+          <Card title="What do the numbers mean?" subtitle="Understanding the results">
+            <p className="font-mono text-sm text-inspector-muted mb-2">
+              <strong className="text-white">Higher number = more re-renders.</strong> Components with many re-renders can slow down your app.
+            </p>
+            <p className="font-mono text-sm text-inspector-muted">
+              The &quot;Slow&quot; demo re-renders more than the &quot;Optimized&quot; one — that&apos;s the difference optimization makes.
+            </p>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

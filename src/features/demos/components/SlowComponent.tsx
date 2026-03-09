@@ -38,20 +38,19 @@ export function SlowComponent() {
 
   return (
     <Card
-      title="SlowComponent"
-      subtitle="Triggers many unnecessary re-renders"
+      title="Not optimized"
+      subtitle="Re-renders a lot"
       className="border-inspector-danger/30"
     >
       <div className="space-y-4">
         <p className="font-mono text-sm text-inspector-muted">
-          Count: {count} — Click to increment. Every click triggers re-renders
-          of both parent and child.
+          Count: {count} — Click the button a few times.
         </p>
         <div style={style}>
           <SlowChild label="Click me" onClick={handleClick} />
         </div>
         <p className="font-mono text-xs text-inspector-danger">
-          ⚠️ No React.memo, useCallback, or useMemo — watch render count soar!
+          ⚠️ This one re-renders more than it needs to
         </p>
       </div>
     </Card>

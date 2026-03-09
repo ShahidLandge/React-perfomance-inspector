@@ -44,26 +44,21 @@ export function OptimizedComponent() {
   // GOOD: Memoized style object - stable reference
   const style = useMemo(() => ({ marginBottom: '8px' } as const), []);
 
-  // GOOD: Memoized derived value (example of useMemo)
-  const doubledCount = useMemo(() => count * 2, [count]);
-
   return (
     <Card
-      title="OptimizedComponent"
-      subtitle="Uses React.memo, useCallback, useMemo"
+      title="Optimized"
+      subtitle="Re-renders less"
       className="border-inspector-success/30"
     >
       <div className="space-y-4">
         <p className="font-mono text-sm text-inspector-muted">
-          Count: {count} (doubled: {doubledCount}) — Same behavior, fewer
-          re-renders.
+          Count: {count} — Same button, same behavior.
         </p>
         <div style={style}>
           <OptimizedChild label="Click me" onClick={handleClick} />
         </div>
         <p className="font-mono text-xs text-inspector-success">
-          ✓ React.memo + useCallback + useMemo — child only re-renders when
-          needed!
+          ✓ Same clicks, fewer re-renders
         </p>
       </div>
     </Card>

@@ -17,8 +17,8 @@ export function ExcessiveRenderWarnings() {
 
   return (
     <Card
-      title="⚠️ Performance Warnings"
-      subtitle={`Components exceeding ${EXCESSIVE_RENDER_THRESHOLD} renders`}
+      title="⚠️ High re-render count"
+      subtitle={`These components re-rendered ${EXCESSIVE_RENDER_THRESHOLD}+ times`}
       className="border-inspector-warning/50"
     >
       <ul className="space-y-2">
@@ -31,8 +31,7 @@ export function ExcessiveRenderWarnings() {
               {m.componentName}
             </span>
             <span className="font-mono text-xs text-inspector-warning">
-              {m.renderCount} renders — consider React.memo, useMemo, or
-              useCallback
+              {m.renderCount} re-renders — could be optimized
             </span>
           </li>
         ))}

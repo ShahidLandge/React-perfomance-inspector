@@ -63,8 +63,8 @@ export function PerformanceTipsPanel() {
 
   return (
     <Card
-      title="💡 Performance Tips"
-      subtitle="Best practices for React optimization"
+      title="💡 How to reduce re-renders"
+      subtitle="Tips for making your app faster"
     >
       <div className="space-y-2">
         {TIPS.map((tip) => (

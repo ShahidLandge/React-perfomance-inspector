@@ -6,9 +6,9 @@
 import { Outlet, NavLink } from 'react-router-dom';
 
 const navItems = [
-  { to: '/', label: 'Dashboard' },
-  { to: '/demos', label: 'Demo Components' },
-  { to: '/inspector', label: 'Inspector Panel' },
+  { to: '/', label: 'Results' },
+  { to: '/demos', label: 'Try it' },
+  { to: '/inspector', label: 'Details' },
 ];
 
 export function AppLayout() {
@@ -21,9 +21,14 @@ export function AppLayout() {
             <div className="flex h-8 w-8 items-center justify-center rounded bg-inspector-accent/20">
               <span className="text-inspector-accent font-mono text-lg">⚡</span>
             </div>
-            <h1 className="font-mono text-lg font-semibold text-white">
-              React Performance Inspector
-            </h1>
+            <div>
+              <h1 className="font-mono text-lg font-semibold text-white">
+                React Performance Inspector
+              </h1>
+              <p className="font-mono text-xs text-inspector-muted hidden sm:block">
+                See how often your components re-render
+              </p>
+            </div>
           </div>
           <nav className="flex gap-1">
             {navItems.map(({ to, label }) => (
