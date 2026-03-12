@@ -65,49 +65,5 @@ export const selectRenderLeaderboard = createSelector(
   (metrics, limit = 10) => metrics.slice(0, limit)
 );
 
-/**
- * Memoized: Get chart data grouped by component
- */
-export const selectChartDataByComponent = createSelector(
-  [selectRenderHistory],
-  (history) => {
-    const byComponent: Record<string, { timestamp: string; count: number }[]> =
-      {};
-    history.forEach((point) => {
-      if (!byComponent[point.componentName]) {
-        byComponent[point.componentName] = [];
-      }
-      byComponent[point.componentName].push({
-        timestamp: point.timestamp,
-        count: point.renderCount,
-      });
-    });
-    return byComponent;
-  }
-);
-
-/**
- * Memoized: Get render frequency data for Recharts (last N points per component)
- */
-export const selectRenderFrequencyChartData = createSelector(
-  [selectChartDataByComponent],
-  (byComponent) => {
-    const series: { name: string; data: { time: string; renders: number }[] }[] =
-      [];
-    Object.entries(byComponent).forEach(([name, points]) => {
-      const sorted = [...points].sort(
-        (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
-      );
-      series.push({
-        name,
-        data: sorted.map((p) => ({
-          time: new Date(p.timestamp).toLocaleTimeString(),
-          renders: p.count,
-        })),
-      });
-    });
-    return series;
-  }
-);
 
 export { selectMetrics, selectRenderHistory, selectSessionStart };

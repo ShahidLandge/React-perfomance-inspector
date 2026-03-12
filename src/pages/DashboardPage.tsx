@@ -3,10 +3,10 @@
  * Displays render counts, charts, and metrics.
  */
 
+import { lazy, Suspense } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { ExcessiveRenderWarnings } from "@/features/dashboard/components/ExcessiveRenderWarnings";
 import { PerformanceTipsPanel } from "@/features/dashboard/components/PerformanceTipsPanel";
-import { RenderCountChart } from "@/features/dashboard/components/RenderCountChart";
 import { RenderLeaderboard } from "@/features/dashboard/components/RenderLeaderboard";
 import { clearMetrics } from "@/features/performance/store/performanceSlice";
 import {
@@ -15,6 +15,13 @@ import {
 } from "@/features/performance/store/selectors";
 import { Button, Card } from "@/shared/components/ui";
 import { WelcomeBanner } from "@/shared/components/ui";
+
+// Lazy load chart - Recharts is heavy, stream it after initial paint
+const RenderCountChart = lazy(() =>
+  import("@/features/dashboard/components/RenderCountChart").then((m) => ({
+    default: m.RenderCountChart,
+  }))
+);
 
 export function DashboardPage() {
   const dispatch = useAppDispatch();
@@ -75,7 +82,17 @@ export function DashboardPage() {
             title="Re-renders per component"
             subtitle="Each bar = one component. Taller bar = more re-renders."
           >
-            <RenderCountChart />
+            <Suspense
+              fallback={
+                <div className="flex h-80 animate-pulse items-center justify-center rounded border border-inspector-border bg-inspector-surface/50">
+                  <span className="font-mono text-sm text-inspector-muted">
+                    Loading chart...
+                  </span>
+                </div>
+              }
+            >
+              <RenderCountChart />
+            </Suspense>
           </Card>
         </div>
         <div>
